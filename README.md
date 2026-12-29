@@ -2,109 +2,123 @@
 
 <img src="images/banner.png" width="100%" alt="صافي (PureScan), by Aseel Alaqail">
 
-### Point your camera at a product. Know if it suits you.
+# PureScan · صافي
 
-صوّر أي منتج، واعرف إذا يناسبك
+An iPhone application that analyses food and personal care labels and assesses each ingredient against the individual requirements of the person reading them.
 
-An Arabic-first iPhone app that reads food and skincare labels, checks every ingredient against what *you* avoid, and explains the answer in plain words.
+**[Available on the App Store](https://apps.apple.com/app/id6843918121)**
 
-**[Download on the App Store](https://apps.apple.com/app/id6843918121)**
-
-Designed and built by **Aseel Alaqail**
+Design and development: **Aseel Alaqail**
 
 </div>
 
 <br>
 
 <p align="center">
-  <img src="images/onboarding.png" width="24%" alt="Welcome screen: photograph any product and see if it suits you">
-  <img src="images/scanner.png" width="24%" alt="Reading a label and matching it with your filters">
-  <img src="images/result.png" width="24%" alt="Result: 26 out of 100, best avoided, with the reasons">
-  <img src="images/compare.png" width="24%" alt="Two products compared side by side">
+  <img src="images/store-scan.webp" width="32%" alt="Product capture: a product photographed in a supermarket">
+  <img src="images/store-report.webp" width="32%" alt="Product report: a score out of 100, a verdict and the sources used">
+  <img src="images/store-compare.webp" width="32%" alt="Comparison: two products assessed side by side">
 </p>
-
-## The problem
-
-You're in the supermarket holding a yogurt cup, and you want one answer: should I buy this or not?
-
-The label gives you a long list of chemical names and E-numbers, often only in English. If you have a food allergy, IBS, or you eat halal, you end up searching ingredient by ingredient in the aisle. A single generic health score doesn't help much either, because it doesn't know who is reading the label.
-
-## What it does
-
-- **Scan.** Read a barcode, or photograph the label or the front of the pack.
-- **Get a personal answer.** A score out of 100, a clear verdict, and a short reason for each flagged ingredient, based on your own filters: halal and additives, hidden sugar, gut comfort, clear skin, seed oils, and 14 allergens including favism (G6PD), plus any you type yourself.
-- **Compare.** Collect up to 12 products in one go, then see them ranked from best to worst for you.
-- **Eat.** Tick what's in your fridge, or photograph it, and get a meal that respects your filters. In Ramadan, the page switches to suhoor and iftar.
-- **Care.** Describe your skin and get a morning and evening routine. The same profile is used when you scan a skincare product.
-- **Keep track.** Shopping list, scan history, an offline additives dictionary, shareable result cards, and a PDF summary to take to your doctor.
-
 <p align="center">
-  <img src="images/meals.png" width="24%" alt="Meal ideas from what is in the kitchen">
-  <img src="images/care.png" width="24%" alt="Skin type and concerns for a care routine">
-  <img src="images/shopping-list.png" width="24%" alt="Shopping list">
-  <img src="images/your-numbers.png" width="24%" alt="Your numbers: what your scans add up to">
+  <img src="images/store-allergens.webp" width="32%" alt="Allergen selection: 14 built-in allergens and custom entries">
+  <img src="images/store-care.webp" width="32%" alt="Personal care: a routine based on skin type">
 </p>
 
-## Design decisions
+## Overview
 
-**Arabic came first.** Every screen was designed right to left, then adapted to English. Some built-in iOS controls don't follow the app's direction by themselves, so the app sets it where needed.
+Ingredient lists are difficult to interpret at the point of purchase. They rely on chemical names and additive codes, and are frequently printed in a language other than the reader's own. General health ratings do not resolve this, because they do not account for the allergies, dietary requirements or skin type of the individual.
 
-**Never colour alone.** Each verdict is shown with a colour, a shape and a word, so it still reads for someone who is colour-blind.
+PureScan reads the label, evaluates every ingredient against a personal profile, and returns a score, a verdict and the reason for each concern. The application was designed in Arabic first and is fully available in English.
 
-**Calm, not clinical.** Warm ivory and brown, soft weights and generous spacing. Health apps often look like a pharmacy; this one should feel like a friend who reads labels well.
+<img src="images/diagram-figures.png" width="100%" alt="More than 23,000 lines of Swift, more than 4,700 lines of server code, 665 automated checks, 14 built-in allergens and 2 languages">
 
-**Made for one hand in a shop.** The camera is the first thing you see, and the answer comes before the details. Text grows with the size set on the phone.
+## Capabilities
 
-<p align="center">
-  <img src="images/result-dark.png" width="24%" alt="The result screen in dark mode">
-  <img src="images/result-en.png" width="24%" alt="The result screen in English">
-  <img src="images/meals-en.png" width="24%" alt="The meals screen in English">
-  <img src="images/care-en.png" width="24%" alt="The care screen in English">
-</p>
-<p align="center"><sub>Dark mode and English. Screenshots use sample products and show the latest design, so the App Store version may look slightly different.</sub></p>
-
-## Under the hood
-
-**The verdict can't be softer than the worst ingredient.** The score is capped to match. Allergens get a second check on the phone, separate from the AI.
-
-**A barcode is looked up in several places.** First the app's own product store, then open food databases. If none has the ingredients, AI researches the web, and the app tells the user to check that answer against the label.
-
-**Built to be private.** No account needed. Scan history stays on the phone. Photos are sent for analysis only after the user agrees, and usage analytics never include health filters, photos or product names.
-
-```mermaid
-flowchart LR
-    A["iPhone app"] -->|barcode or photo| B["Server"]
-    B --> C[("Product store")]
-    B --> D["Open food databases"]
-    B --> E["AI label reading"]
-```
-
-| Area | Built with |
+| Capability | Description |
 |---|---|
-| iPhone app | Swift, SwiftUI, SwiftData, AVFoundation, WidgetKit, App Intents (iOS 17+) |
-| On-device AI | Apple Foundation Models for meal ideas, where the phone supports it |
-| Payments and security | StoreKit 2, App Attest, Sign in with Apple |
-| Server | Cloudflare Workers |
-| AI | Google Gemini |
+| Product analysis | Barcode, ingredient label or front-of-pack photograph |
+| Personal filters | Halal and additives, hidden sugars, digestive comfort, skin clarity, seed oils and food allergies |
+| Allergens | 14 built-in allergens, including favism (G6PD deficiency), and custom entries |
+| Comparison | Ranks several products according to the user's profile |
+| Meal suggestions | Based on available ingredients, with suhoor and iftar during Ramadan |
+| Personal care | Routines based on skin type, with rules separate from those applied to food |
+| Records | Scan history, shopping list and a PDF summary for a physician |
+
+## System architecture
+
+The system comprises a native iPhone application, an edge server, and external data and AI services. Responsibility is divided deliberately: the server controls access and data quality, while the final safety rules run on the device.
+
+<img src="images/diagram-architecture.png" width="100%" alt="System architecture: the iPhone application sends signed requests to an edge server, which connects to the AI model, food databases, product store and statistics store">
+
+## Analysis pipeline
+
+No single database covers the products sold in the region. A barcode is therefore resolved through five sources in sequence, within a fixed time budget. When a photograph shows only the front of a package, the system identifies the product and retrieves its published ingredients, then discloses the source to the user.
+
+<img src="images/diagram-pipeline.png" width="100%" alt="Analysis pipeline: barcode and photograph routes both lead to an ingredient list, which passes through four checks on the phone before a verdict is shown">
+
+## Safety logic
+
+AI output is not treated as a final answer. After each analysis, the application searches the ingredient list with its own Arabic and English allergen lists. This check can add or strengthen a warning, but it can never remove one. The severity rule then limits the score.
+
+<img src="images/diagram-verdict.png" width="100%" alt="The severity rule: score bands and four worked examples showing how the most serious ingredient limits the final score">
+
+## Request integrity
+
+AI requests carry a cost and are therefore protected against misuse. Each request is authenticated and validated before the AI service is contacted, and usage is confirmed only after a complete answer has been produced.
+
+<img src="images/diagram-request.png" width="100%" alt="Lifecycle of an AI request: four checks before the AI is called, and the allowance returned if the service or the answer fails">
+
+## Data verification
+
+Users can contribute products that are absent from public databases. Because an incorrect ingredient list could present a risk to a person with an allergy, contributed data is subject to independent confirmation.
+
+<img src="images/diagram-data-trust.png" width="100%" alt="Data verification: a contributed list is saved as unverified, confirmed by another device, held as a candidate if it conflicts, or marked as disputed after reports">
+
+## Design principles
+
+- **Arabic first.** Layouts were composed right to left and then adapted to English.
+- **Accessible verdicts.** Each verdict combines colour, shape and text, so that meaning never depends on colour alone.
+- **Clarity at the point of purchase.** The verdict precedes the detail, and text follows the size selected on the device.
+- **Restraint.** A warm, neutral palette and generous spacing replace conventional medical imagery.
+
+## Privacy
+
+- An account is not required.
+- Scan history is stored on the device.
+- Photographs are sent for analysis only after consent has been given.
+- Usage analytics exclude health filters, photographs and product names.
+
+## Technology
+
+| Area | Technology |
+|---|---|
+| Application | Swift, SwiftUI, SwiftData, AVFoundation, WidgetKit, App Intents (iOS 17 and later) |
+| On-device AI | Apple Foundation Models, on supported devices |
+| Commerce and security | StoreKit 2, App Attest, DeviceCheck, Sign in with Apple |
+| Server | Cloudflare Workers, Workers KV, Durable Objects |
+| Cloud AI | Google Gemini |
+| Product data | Open Food Facts family, USDA FoodData Central |
 
 <div dir="rtl">
 
-## بالعربي
+## نبذة بالعربية
 
-واقف في السوبرماركت وبيدك علبة زبادي، وتبي جواب واحد: آخذها أو لا؟
+صافي تطبيق لأجهزة iPhone يحلّل ملصقات المنتجات الغذائية ومنتجات العناية الشخصية، ويقيّم كل مكوّن وفق احتياجات المستخدم، كالحساسية الغذائية ومتطلبات الحلال وراحة الجهاز الهضمي ونوع البشرة. ويعرض التطبيق درجة من 100 وحكمًا واضحًا وسببًا لكل تنبيه.
 
-صافي يقرأ الملصق عنك، ويقارن المكونات باللي أنت تتجنبه، ويعطيك الجواب مع السبب بكلام بسيط. يناسب اللي عنده حساسية أو قولون، واللي يهمه الحلال، واللي يبي يعرف وش داخل منتجات بشرته.
+يتكوّن النظام من تطبيق أصلي وخادم سحابي ومصادر بيانات متعددة. ولا يُعتمد ناتج الذكاء الاصطناعي بوصفه حكمًا نهائيًا، إذ تخضع كل نتيجة لفحص مستقل لمسببات الحساسية على الجهاز، ولقاعدة تمنع أن يكون الحكم أخف من أخطر مكوّن رُصد في المنتج.
 
-صممته بالعربي من البداية، وبعدها جاء الإنجليزي.
+صُمّم التطبيق بالعربية أولًا، وهو متاح بالكامل باللغة الإنجليزية.
 
-**[حمّله من App Store](https://apps.apple.com/app/id6843918121)**
+**[متاح على App Store](https://apps.apple.com/app/id6843918121)**
 
 </div>
 
 ---
 
-<sub>This page presents the project. The source code is private.</sub>
+<sub>This repository presents the project. The source code is private.</sub>
 
-<sub>PureScan gives general guidance based on ingredient lists. It is not medical advice and does not replace a doctor or dietitian.</sub>
+<sub>PureScan provides general guidance based on ingredient lists. It does not constitute medical advice and does not replace consultation with a physician or dietitian.</sub>
 
-<sub>© 2026 Aseel Alaqail. All rights reserved. Please don't reuse the images or design without permission.</sub>
+<sub>Product names and trademarks shown in the images belong to their respective owners and do not imply endorsement.</sub>
+
+<sub>© 2026 Aseel Alaqail. All rights reserved. The images and design may not be reused without permission.</sub>
